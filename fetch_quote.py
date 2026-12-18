@@ -77,4 +77,4 @@ def fetch_quote(ticker):
 
 if __name__ == "__main__":
     result = fetch_quote(DEFAULT_TICKER)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps(result, indent=2))
