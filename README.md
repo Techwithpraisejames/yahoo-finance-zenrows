@@ -41,6 +41,7 @@ Copy `.env.example` to `.env` and enter your Zenrows API key.
 | `fetch_quote.py` | Retrieves structured data from the Yahoo Finance AAPL quote page. |
 | `fetch_history.py` | Retrieves one month of daily open, high, low, close, and volume data as a pandas DataFrame. |
 | `batch_quotes.py` | Retrieves quotes for a watchlist and caches them for five minutes. |
+| `analyze_prices.py` | Calculates a five-day moving average and saves a price chart. |
 
 Run the examples:
 
@@ -48,7 +49,10 @@ Run the examples:
 python fetch_quote.py
 python fetch_history.py
 python batch_quotes.py
+python analyze_prices.py
 ```
+
+The analysis example saves its chart as `price_chart.png`.
 
 The chart endpoint is unofficial and undocumented. These examples are for educational and personal research use.
 
