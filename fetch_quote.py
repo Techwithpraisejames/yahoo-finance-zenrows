@@ -3,6 +3,7 @@ import os
 from urllib.parse import quote
 
 import requests
+from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -37,15 +38,41 @@ def zenrows_get(url, **options):
     return response
 
 
-def fetch_quote(ticker):
-    url = f"https://finance.yahoo.com/quote/{quote(ticker, safe='')}/"
-    response = zenrows_get(url, extract="auto")
-    parsed = response.json().get("parsed")
-
+def parse_quote(payload):
+    parsed = payload.get("parsed")
     if not isinstance(parsed, dict) or not parsed:
         raise ValueError("No structured quote data returned.")
 
-    return parsed
+    soup = BeautifulSoup(payload["html"], "html.parser")
+
+    def read_value(field):
+        # select the visible value outside the shadow template
+        selector = f'[data-testid="{field}"] number-flow-svelte > span'
+        element = soup.select_one(selector)
+        if element is None:
+            raise ValueError(f"Missing quote field: {field}")
+        return element.get_text(strip=True)
+
+    security = parsed.get("security") or {}
+    stats = parsed.get("key_statistics") or {}
+    price = parsed.get("price") or {}
+
+    return {
+        "ticker": security.get("ticker"),
+        "currency": security.get("currency"),
+        "current_price": float(read_value("qsp-price").replace(",", "")),
+        "price_change": float(read_value("qsp-price-change").replace(",", "")),
+        "price_change_percent": read_value("qsp-price-change-percent").strip("()"),
+        "market_cap": stats.get("market_cap"),
+        "pe_ratio_ttm": stats.get("pe_ratio_ttm"),
+        "market_time_notice": price.get("market_time_notice"),
+    }
+
+
+def fetch_quote(ticker):
+    url = f"https://finance.yahoo.com/quote/{quote(ticker, safe='')}/"
+    response = zenrows_get(url, extract="auto")
+    return parse_quote(response.json())
 
 
 if __name__ == "__main__":
