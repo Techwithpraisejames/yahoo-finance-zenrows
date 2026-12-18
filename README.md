@@ -1,6 +1,6 @@
 # Yahoo Finance API: How to Get Stock Data Without Getting Blocked
 
-Python examples for retrieving public Yahoo Finance stock quotes and historical prices with Zenrows Fetch and Extract.
+Python examples for retrieving public Yahoo Finance stock quotes and historical prices with Zenrows Fetch, Extract, and Batch.
 
 ## Setup
 
@@ -40,12 +40,14 @@ Copy `.env.example` to `.env` and enter your Zenrows API key.
 | --- | --- |
 | `fetch_quote.py` | Retrieves structured data from the Yahoo Finance AAPL quote page. |
 | `fetch_history.py` | Retrieves one month of daily open, high, low, close, and volume data as a pandas DataFrame. |
+| `batch_quotes.py` | Retrieves quotes for a watchlist and caches them for five minutes. |
 
 Run the examples:
 
 ```bash
 python fetch_quote.py
 python fetch_history.py
+python batch_quotes.py
 ```
 
 The chart endpoint is unofficial and undocumented. These examples are for educational and personal research use.
